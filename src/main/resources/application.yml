@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: virality-engine
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/virality_db
+    username: virality_user
+    password: virality_password
+    hikari:
+      maximum-pool-size: 20
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      lettuce:
+        pool:
+          max-active: 100
+          max-idle: 10
+          min-idle: 2
+
+server:
+  port: 8080
